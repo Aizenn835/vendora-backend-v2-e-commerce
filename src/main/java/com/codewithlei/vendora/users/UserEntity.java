@@ -33,6 +33,10 @@ public class UserEntity {
     @Column(nullable = false)
     private String password;
 
+    @Builder.Default
+    @Column(name = "is_auth_account")
+    private Boolean isOAuthAccount = false;
+
     @Enumerated(EnumType.STRING)
     private Role role;
 

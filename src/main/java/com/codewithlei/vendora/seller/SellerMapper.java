@@ -10,6 +10,7 @@ public class SellerMapper {
         return SellerProfileEntity.builder()
                 .user(user)
                 .shopName(request.getShopName())
+                .email(request.getEmail())
                 .phoneNumber(request.getPhoneNumber())
                 .description(request.getDescription())
                 .websiteLink(request.getWebsiteLink())

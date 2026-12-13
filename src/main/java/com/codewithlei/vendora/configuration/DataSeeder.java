@@ -26,6 +26,7 @@ public class DataSeeder implements CommandLineRunner {
     private static final String ADMIN_EMAIL = "admin@example.com";
     private static final String ADMIN_PASSWORD = "Admin123!";
     private static final String WEBSITE = "https://example.com";
+    private static final String SHOP_EMAIL = "seller@gmail.com";
     private static final String PHONE = "+63 917-123-4567";
 
     private static final List<String> PICTURES = List.of(
@@ -49,23 +50,23 @@ public class DataSeeder implements CommandLineRunner {
             "Bautista", "Ramos", "Aquino", "Castillo", "Navarro", "Torres"
     );
 
-    private record SeedShop(String name, String description, SellerStatus status,
+    private record SeedShop(String name, String shopEmail , String description, SellerStatus status,
                             SellerCategory sellerCategory, String websiteLink , String phoneNumber) {
     }
 
     private static final List<SeedShop> SHOPS = List.of(
-            new SeedShop("Tech Haven PH", "Gadgets, accessories, and computer peripherals at fair prices.", SellerStatus.PENDING, SellerCategory.BEAUTY_AND_WELLNESS, WEBSITE , PHONE),
-            new SeedShop("Barako Beans Co.", "Locally roasted Batangas barako coffee, whole bean and ground.", SellerStatus.APPROVED, SellerCategory.ART_AND_STATIONERY, WEBSITE , PHONE),
-            new SeedShop("Manila Sneaker Vault", "Authentic sneakers and streetwear shipped within Metro Manila.", SellerStatus.PENDING, SellerCategory.CLOTHING_ACCESSORIES, WEBSITE , PHONE),
-            new SeedShop("Pinoy Pet Supplies", "Food, toys, and grooming essentials for dogs and cats.", SellerStatus.SUSPENDED, SellerCategory.FOOD_AND_DRINK, WEBSITE , PHONE),
-            new SeedShop("Kusina Essentials", "Cookware, utensils, and kitchen tools for the Filipino home.", SellerStatus.PENDING, SellerCategory.ART_AND_STATIONERY, WEBSITE , PHONE),
-            new SeedShop("Island Threads", "Handwoven bags and shirts made by local artisans.", SellerStatus.APPROVED, SellerCategory.ART_AND_STATIONERY, WEBSITE , PHONE),
-            new SeedShop("Gadget Galore", "Phone cases, chargers, and power banks at wholesale prices.", SellerStatus.BANNED, SellerCategory.ART_AND_STATIONERY, WEBSITE , PHONE),
-            new SeedShop("Bookworm Corner", "Secondhand novels, textbooks, and comics in good condition.", SellerStatus.PENDING, SellerCategory.ART_AND_STATIONERY, WEBSITE , PHONE),
-            new SeedShop("Fresh Harvest Direct", "Farm-fresh vegetables and fruits delivered from Antipolo.", SellerStatus.APPROVED, SellerCategory.ART_AND_STATIONERY, WEBSITE , PHONE),
-            new SeedShop("Glow Up Beauty", "Skincare and cosmetics from trusted local brands.", SellerStatus.PENDING, SellerCategory.ART_AND_STATIONERY, WEBSITE , PHONE),
-            new SeedShop("Game On Collectibles", "Board games, trading cards, and action figures.", SellerStatus.SUSPENDED, SellerCategory.ART_AND_STATIONERY, WEBSITE , PHONE),
-            new SeedShop("Home Nest Decor", "Affordable furniture and home decor for small spaces.", SellerStatus.PENDING, SellerCategory.ART_AND_STATIONERY, WEBSITE , PHONE)
+            new SeedShop("Tech Haven PH", SHOP_EMAIL ,"Gadgets, accessories, and computer peripherals at fair prices.", SellerStatus.PENDING, SellerCategory.BEAUTY_AND_WELLNESS, WEBSITE , PHONE),
+            new SeedShop("Barako Beans Co.", SHOP_EMAIL , "Locally roasted Batangas barako coffee, whole bean and ground.", SellerStatus.APPROVED, SellerCategory.ART_AND_STATIONERY, WEBSITE , PHONE),
+            new SeedShop("Manila Sneaker Vault", SHOP_EMAIL , "Authentic sneakers and streetwear shipped within Metro Manila.", SellerStatus.PENDING, SellerCategory.CLOTHING_ACCESSORIES, WEBSITE , PHONE),
+            new SeedShop("Pinoy Pet Supplies", SHOP_EMAIL , "Food, toys, and grooming essentials for dogs and cats.", SellerStatus.SUSPENDED, SellerCategory.FOOD_AND_DRINK, WEBSITE , PHONE),
+            new SeedShop("Kusina Essentials", SHOP_EMAIL ,"Cookware, utensils, and kitchen tools for the Filipino home.", SellerStatus.PENDING, SellerCategory.ART_AND_STATIONERY, WEBSITE , PHONE),
+            new SeedShop("Island Threads", SHOP_EMAIL ,"Handwoven bags and shirts made by local artisans.", SellerStatus.APPROVED, SellerCategory.ART_AND_STATIONERY, WEBSITE , PHONE),
+            new SeedShop("Gadget Galore", SHOP_EMAIL ,"Phone cases, chargers, and power banks at wholesale prices.", SellerStatus.BANNED, SellerCategory.ART_AND_STATIONERY, WEBSITE , PHONE),
+            new SeedShop("Bookworm Corner", SHOP_EMAIL ,"Secondhand novels, textbooks, and comics in good condition.", SellerStatus.PENDING, SellerCategory.ART_AND_STATIONERY, WEBSITE , PHONE),
+            new SeedShop("Fresh Harvest Direct", SHOP_EMAIL ,"Farm-fresh vegetables and fruits delivered from Antipolo.", SellerStatus.APPROVED, SellerCategory.ART_AND_STATIONERY, WEBSITE , PHONE),
+            new SeedShop("Glow Up Beauty", SHOP_EMAIL ,"Skincare and cosmetics from trusted local brands.", SellerStatus.PENDING, SellerCategory.ART_AND_STATIONERY, WEBSITE , PHONE),
+            new SeedShop("Game On Collectibles", SHOP_EMAIL ,"Board games, trading cards, and action figures.", SellerStatus.SUSPENDED, SellerCategory.ART_AND_STATIONERY, WEBSITE , PHONE),
+            new SeedShop("Home Nest Decor", SHOP_EMAIL ,"Affordable furniture and home decor for small spaces.", SellerStatus.PENDING, SellerCategory.ART_AND_STATIONERY, WEBSITE , PHONE)
     );
 
     private final SellerRepository sellerRepository;
@@ -148,6 +149,7 @@ public class DataSeeder implements CommandLineRunner {
                 .user(user)
                 .shopPfp(picture)
                 .shopName(shop.name())
+                .email(shop.shopEmail)
                 .phoneNumber(shop.phoneNumber)
                 .description(shop.description())
                 .sellerStatus(shop.status())

@@ -23,6 +23,7 @@ import com.codewithlei.vendora.seller.exception.InvalidSellerStatusException;
 import com.codewithlei.vendora.seller.exception.SellerProfileNotFound;
 import com.codewithlei.vendora.users.UserEntity;
 import com.codewithlei.vendora.users.UserRepository;
+import com.codewithlei.vendora.users.enums.Role;
 import com.codewithlei.vendora.users.exception.UserNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
@@ -35,7 +36,6 @@ import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -49,6 +49,7 @@ public class SellerProductService {
     private final ImageService imageService;
 
     private static final Logger log = LoggerFactory.getLogger(SellerProductService.class);
+    private final Role sellerRole = Role.SELLER;
 
     @Transactional(rollbackFor = Exception.class)
     public void addProduct(MultipartFile file, String email, RequestNewProductDTO request) throws IOException {
@@ -92,7 +93,7 @@ public class SellerProductService {
         UserEntity user = userRepository.findByEmail(email)
                 .orElseThrow(UserNotFoundException::new);
 
-        userValidation.validateRole(user);
+        userValidation.validateRole(user , sellerRole);
 
         ProductEntity product = validateProductOwnership(user , id);
 
@@ -103,7 +104,7 @@ public class SellerProductService {
         UserEntity user = userRepository.findByEmail(email)
                 .orElseThrow(UserNotFoundException::new);
 
-        userValidation.validateRole(user);
+        userValidation.validateRole(user , sellerRole);
 
         ProductEntity product = validateProductOwnership(user , id);
         productValidation.validateProductName(request.getName(), product.getSellerProfile());
@@ -111,6 +112,7 @@ public class SellerProductService {
         product.update(request.getName(),
                        request.getDescription(),
                        request.getPrice());
+
     }
     @Transactional(rollbackFor = Exception.class)
     public void updateImage(String email , Long id , MultipartFile file)throws IOException{
@@ -119,7 +121,7 @@ public class SellerProductService {
         UserEntity user = userRepository.findByEmail(email)
                 .orElseThrow(UserNotFoundException::new);
 
-        userValidation.validateRole(user);
+        userValidation.validateRole(user , sellerRole);
 
         ProductEntity product = validateProductOwnership(user , id);
 
@@ -137,7 +139,7 @@ public class SellerProductService {
         UserEntity user = userRepository.findByEmail(email)
                         .orElseThrow(UserNotFoundException::new);
 
-        userValidation.validateRole(user);
+        userValidation.validateRole(user , sellerRole);
 
         ProductEntity product = validateProductOwnership(user, productId);
 
@@ -154,7 +156,7 @@ public class SellerProductService {
         UserEntity user = userRepository.findByEmail(email)
                 .orElseThrow(UserNotFoundException::new);
 
-        userValidation.validateRole(user);
+        userValidation.validateRole(user , sellerRole);
 
         ProductEntity product = validateProductOwnership(user, productId);
 
@@ -174,7 +176,7 @@ public class SellerProductService {
         UserEntity user = userRepository.findByEmail(email)
                 .orElseThrow(UserNotFoundException::new);
 
-        userValidation.validateRole(user);
+        userValidation.validateRole(user , sellerRole);
 
         ProductEntity product = validateProductOwnership(user, productId);
 
@@ -189,6 +191,16 @@ public class SellerProductService {
         }
 
         product.removeVariant(variant);
+    }
+
+    @Transactional(rollbackFor = Exception.class)
+    public void deactivateProduct(String email , Long id){
+        UserEntity user = userRepository.findByEmail(email)
+                .orElseThrow(UserNotFoundException::new);
+
+        userValidation.validateRole(user , sellerRole);
+        ProductEntity product = validateProductOwnership(user , id);
+        product.deactivate();
     }
 
     private ProductEntity validateProductOwnership(UserEntity user, Long id){

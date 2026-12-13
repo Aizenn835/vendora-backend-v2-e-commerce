@@ -8,7 +8,8 @@ import lombok.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "cart")
+@Table(name = "cart" ,
+      uniqueConstraints = @UniqueConstraint(columnNames = {"product_id" , "user_id"}))
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
@@ -20,15 +21,16 @@ public class CartEntity {
     private Long id;
 
     @ManyToOne(fetch =  FetchType.LAZY , optional = false)
-    @JoinColumn(name = "product_id")
+    @JoinColumn(name = "product_id" , nullable = false)
     private ProductEntity product;
 
     @ManyToOne(fetch = FetchType.LAZY , optional = false)
-    @JoinColumn(name = "user_id")
+    @JoinColumn(name = "user_id" , nullable = false)
     private UserEntity user;
 
+    @Builder.Default
     @Column(nullable = false)
-    private int quantity;
+    private int quantity = 1;
 
     @Column(nullable = false , updatable = false)
     private LocalDateTime addedAt;

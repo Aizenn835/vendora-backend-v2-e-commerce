@@ -15,5 +15,7 @@ public interface ProductRepository extends JpaRepository<ProductEntity, Long> {
                                             Pageable pageable);
     Optional<ProductEntity> findBySellerProfileAndId(SellerProfileEntity sellerProfile, Long id);
 
+    Optional<ProductRepository> findBySellerProfile_Id(Long sellerProfileId);
+
     Boolean existsByProductNameAndSellerProfile(String productName, SellerProfileEntity sellerProfile);
 }

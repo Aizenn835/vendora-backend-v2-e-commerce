@@ -10,8 +10,11 @@ import java.time.LocalDateTime;
 @Data
 @Builder
 public class ResponseSellerDataDTO {
+    private Long id;
     private String shopPfp;
     private String shopName;
+    private String email;
+    private String phoneNumber;
     private String description;
     private SellerStatus sellerStatus;
     private SellerCategory sellerCategory;

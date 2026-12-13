@@ -1,5 +1,6 @@
 package com.codewithlei.vendora.seller.controllers;
 
+import com.codewithlei.vendora.seller.dto.adminData.ResponseAdminInfoDTO;
 import com.codewithlei.vendora.seller.dto.sellerData.ResponseSellerDataDTO;
 import com.codewithlei.vendora.seller.enums.SellerStatus;
 import com.codewithlei.vendora.seller.services.AdminSellerService;
@@ -8,7 +9,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import java.util.Map;
 
@@ -18,6 +19,12 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class AdminSellerController {
     private final AdminSellerService adminSellerService;
+
+    @GetMapping("/info")
+    public ResponseAdminInfoDTO viewCurrentLoginAdmin(Authentication authentication){
+        String admin = authentication.getName();
+        return adminSellerService.viewCurrentLoginAdmin(admin);
+    }
 
     @PatchMapping("/seller/{id}/approve")
     public ResponseEntity<Map<String , String>> approve(@PathVariable("id") Long id){
@@ -31,11 +38,16 @@ public class AdminSellerController {
     }
 
     @GetMapping("/seller")
-    public Page<ResponseSellerDataDTO> viewAllApplication(@RequestParam(defaultValue = "PENDING")SellerStatus status ,
-                                                          @RequestParam(defaultValue = "0") int page,
-                                                          @RequestParam(defaultValue = "10") int size){
+    public Page<ResponseSellerDataDTO> viewApplicationBySellerStatus(@RequestParam(defaultValue = "PENDING") SellerStatus filter ,
+                                                                     @RequestParam(defaultValue = "0") int page,
+                                                                     @RequestParam(defaultValue = "10") int size){
         Pageable pageable = PageRequest.of(page , size);
-        return adminSellerService.viewAllApplication(pageable , status);
+        return adminSellerService.viewApplicationBySellerStatus(pageable , filter);
+    }
+
+    @GetMapping("/seller/count")
+    public ResponseEntity<Map<SellerStatus , Long>> countApplicationBySellerStatus(){
+        return ResponseEntity.ok(adminSellerService.countApplicationBySellerStatus());
     }
 
     @PatchMapping("/seller/{id}/reject")

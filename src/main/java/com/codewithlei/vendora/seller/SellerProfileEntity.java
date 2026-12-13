@@ -30,6 +30,9 @@ public class SellerProfileEntity {
     private String shopName;
 
     @Column(nullable = false)
+    private String email;
+
+    @Column(nullable = false)
     private String phoneNumber;
 
     @Column(length = 500)

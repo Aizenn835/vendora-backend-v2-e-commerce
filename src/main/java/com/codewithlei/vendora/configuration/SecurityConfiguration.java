@@ -2,6 +2,7 @@ package com.codewithlei.vendora.configuration;
 
 import com.codewithlei.vendora.security.CustomUserDetailsService;
 import com.codewithlei.vendora.security.JwtAuthFilter;
+import com.codewithlei.vendora.security.OAuthHandler;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -13,7 +14,6 @@ import org.springframework.security.config.annotation.authentication.configurati
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
-import org.springframework.security.config.annotation.web.configurers.CorsConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -32,6 +32,7 @@ import java.util.List;
 public class SecurityConfiguration {
     private final CustomUserDetailsService customUserDetailsService;
     private final JwtAuthFilter jwtAuthFilter;
+    private final OAuthHandler oAuthHandler;
 
     @Bean
     public PasswordEncoder passwordEncoder(){
@@ -49,6 +50,7 @@ public class SecurityConfiguration {
                         .requestMatchers("/api/user/register" , "/api/auth/login" , "/error" , "/uploads/**").permitAll()
                         .anyRequest()
                         .authenticated())
+                .oauth2Login((oauth) -> oauth.successHandler(oAuthHandler))
                 .exceptionHandling(ex -> ex
                       .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)

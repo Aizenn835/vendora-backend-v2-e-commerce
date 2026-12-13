@@ -1,6 +1,6 @@
 package com.codewithlei.vendora.seller.services;
 
-import com.codewithlei.vendora.common.email.RequestEmailDTO;
+import com.codewithlei.vendora.common.email.dto.SellerConfirmationEmailEvent;
 import com.codewithlei.vendora.common.storage.ImageService;
 import com.codewithlei.vendora.common.validation.SellerValidation;
 import com.codewithlei.vendora.seller.SellerMapper;
@@ -71,7 +71,7 @@ public class SellerService {
         seller.setSellerStatus(SellerStatus.PENDING);
         seller.setShopPfp(defaultPfp);
         sellerRepository.save(seller);
-        eventPublisher.publishEvent(new RequestEmailDTO(user.getEmail() , user.getFirstname() , user.getLastname()));
+        eventPublisher.publishEvent(new SellerConfirmationEmailEvent(user.getEmail() , user.getFirstname() , user.getLastname()));
     }
 
     private void deleteImageIfRolledBack(String imgUrl) {
@@ -89,6 +89,7 @@ public class SellerService {
         });
     }
 
+   @Transactional(readOnly = true)
    public ResponseSellerDataDTO applicationStatus(String email){
        UserEntity user = userRepository.findByEmail(email)
                .orElseThrow(UserNotFoundException::new);
@@ -106,7 +107,4 @@ public class SellerService {
                        .build()
                ).orElseThrow(SellerProfileNotFound::new);
    }
-
-
-
 }
