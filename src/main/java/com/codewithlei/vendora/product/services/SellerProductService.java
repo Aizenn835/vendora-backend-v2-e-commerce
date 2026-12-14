@@ -8,14 +8,11 @@ import com.codewithlei.vendora.product.dto.newProduct.RequestUpdateStockDTO;
 import com.codewithlei.vendora.product.dto.newProduct.RequestVariantDTO;
 import com.codewithlei.vendora.product.entity.ProductEntity;
 import com.codewithlei.vendora.product.ProductMapper;
-import com.codewithlei.vendora.product.exception.DuplicateVariantException;
-import com.codewithlei.vendora.product.exception.InvalidProductVariantException;
-import com.codewithlei.vendora.product.exception.ProductVariantNotFoundException;
+import com.codewithlei.vendora.product.exception.*;
 import com.codewithlei.vendora.product.repository.ProductRepository;
 import com.codewithlei.vendora.product.dto.newProduct.RequestNewProductDTO;
 import com.codewithlei.vendora.product.dto.productData.ResponseProductDTO;
 import com.codewithlei.vendora.product.entity.ProductVariantEntity;
-import com.codewithlei.vendora.product.exception.ProductNotFoundException;
 import com.codewithlei.vendora.seller.SellerProfileEntity;
 import com.codewithlei.vendora.seller.SellerRepository;
 import com.codewithlei.vendora.seller.enums.SellerStatus;
@@ -195,14 +192,33 @@ public class SellerProductService {
 
     @Transactional(rollbackFor = Exception.class)
     public void deactivateProduct(String email , Long id){
+        ProductEntity product = checkSellerAndOwnership(email , id);
+
+        if(product.getIsActive() == false){
+            throw new ProductAlreadyDeactivatedException();
+        }
+        product.deactivate();
+    }
+
+    @Transactional(rollbackFor = Exception.class)
+    public void reactivateProduct(String email , Long id){
+        ProductEntity product = checkSellerAndOwnership(email , id);
+
+        if(product.getIsActive() == true){
+            throw new ProductAlreadyActivatedException();
+        }
+        product.reactivate();
+    }
+
+    // function helper
+    private ProductEntity checkSellerAndOwnership(String email , Long id ){
         UserEntity user = userRepository.findByEmail(email)
                 .orElseThrow(UserNotFoundException::new);
 
         userValidation.validateRole(user , sellerRole);
-        ProductEntity product = validateProductOwnership(user , id);
-        product.deactivate();
-    }
+        return validateProductOwnership(user , id);
 
+    }
     private ProductEntity validateProductOwnership(UserEntity user, Long id){
         SellerProfileEntity seller = sellerRepository.findByUser(user)
                 .orElseThrow(SellerProfileNotFound::new);

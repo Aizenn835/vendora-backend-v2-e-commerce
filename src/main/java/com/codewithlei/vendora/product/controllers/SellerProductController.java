@@ -87,6 +87,13 @@ public class SellerProductController {
         return ResponseEntity.ok(Map.of("message" , "Account deactivated successfully"));
     }
 
+    @PatchMapping("/reactivate/{id}")
+    public ResponseEntity<Map<String , String>> reactivateProduct(Authentication authentication , @PathVariable("id") Long id){
+        String email = authentication.getName();
+        productService.reactivateProduct(email , id);
+        return ResponseEntity.ok(Map.of("message" , "Account reactivated successfully"));
+    }
+
     @PostMapping("/{productId}/variants")
     public ResponseEntity<Map<String , String>> addProductVariant(Authentication authentication , @PathVariable("productId") Long productId ,
                                                                   @RequestBody @Valid RequestVariantDTO request){

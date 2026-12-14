@@ -1,9 +1,6 @@
 package com.codewithlei.vendora.common.globalExceptionHandler;
 
-import com.codewithlei.vendora.product.exception.NullProductImageException;
-import com.codewithlei.vendora.product.exception.ProductAlreadyExistException;
-import com.codewithlei.vendora.product.exception.ProductNotFoundException;
-import com.codewithlei.vendora.product.exception.ProductVariantNotFoundException;
+import com.codewithlei.vendora.product.exception.*;
 import com.codewithlei.vendora.seller.exception.InvalidSellerStatusException;
 import com.codewithlei.vendora.seller.exception.SellerAlreadyExistException;
 import com.codewithlei.vendora.seller.exception.SellerProfileNotFound;
@@ -127,6 +124,16 @@ public class GlobalExceptionHandler {
                 .build();
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(error);
+    }
+
+    @ExceptionHandler(ProductAlreadyDeactivatedException.class)
+    public ResponseEntity<?> handleProductAlreadyDeactivated(){
+        return ResponseEntity.noContent().build();
+    }
+
+    @ExceptionHandler(ProductAlreadyActivatedException.class)
+    public ResponseEntity<?> handleProductAlreadyActivated(){
+        return ResponseEntity.noContent().build();
     }
 
 }
