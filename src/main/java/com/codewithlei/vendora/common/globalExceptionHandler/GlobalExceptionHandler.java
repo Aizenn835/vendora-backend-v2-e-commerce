@@ -100,6 +100,7 @@ public class GlobalExceptionHandler {
                 .message(e.getMessage())
                 .timestamp(LocalDateTime.now())
                 .build();
+
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(error);
     }

@@ -52,7 +52,6 @@ public class SellerProductService {
     public void addProduct(MultipartFile file, String email, RequestNewProductDTO request) throws IOException {
         productValidation.validateProductImg(file);
 
-
         SellerProfileEntity seller = sellerRepository.findByUser_Email(email)
                 .orElseThrow(SellerProfileNotFound::new);
 
@@ -217,7 +216,6 @@ public class SellerProductService {
 
         userValidation.validateRole(user , sellerRole);
         return validateProductOwnership(user , id);
-
     }
     private ProductEntity validateProductOwnership(UserEntity user, Long id){
         SellerProfileEntity seller = sellerRepository.findByUser(user)
