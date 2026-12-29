@@ -47,6 +47,7 @@ public class SellerProductService {
 
     private static final Logger log = LoggerFactory.getLogger(SellerProductService.class);
     private final Role sellerRole = Role.SELLER;
+    private final SellerStatus sellerStatus = SellerStatus.APPROVED;
 
     @Transactional(rollbackFor = Exception.class)
     public void addProduct(MultipartFile file, String email, RequestNewProductDTO request) throws IOException {
@@ -208,6 +209,8 @@ public class SellerProductService {
         }
         product.reactivate();
     }
+
+
 
     // function helper
     private ProductEntity checkSellerAndOwnership(String email , Long id ){

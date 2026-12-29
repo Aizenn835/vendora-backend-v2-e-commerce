@@ -41,7 +41,7 @@ public class SellerProductController {
     }
     @GetMapping
     public Page<ResponseProductDTO> viewSellerProduct(Authentication authentication ,
-                                                      @RequestParam(defaultValue = "10") int size ,
+                                                      @RequestParam(defaultValue = "8") int size ,
                                                       @RequestParam(defaultValue = "0") int page){
         Pageable pageable = PageRequest.of(page , size);
         String email = authentication.getName();

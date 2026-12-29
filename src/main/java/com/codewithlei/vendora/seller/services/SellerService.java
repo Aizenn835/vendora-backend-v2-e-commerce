@@ -74,6 +74,7 @@ public class SellerService {
         eventPublisher.publishEvent(new SellerConfirmationEmailEvent(user.getEmail() , user.getFirstname() , user.getLastname()));
     }
 
+    // check if this function will ever be use later
     private void deleteImageIfRolledBack(String imgUrl) {
         TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
             @Override
