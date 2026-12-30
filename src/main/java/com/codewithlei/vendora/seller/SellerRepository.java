@@ -21,6 +21,8 @@ public interface SellerRepository extends JpaRepository<SellerProfileEntity, Lon
 
     Optional<SellerProfileEntity> findByUser_Email(String userEmail);
 
+    SellerProfileEntity findByEmail(String email);
+
     // Admin Query
     Page<SellerProfileEntity> findBySellerStatusOrderByCreatedAtDesc(SellerStatus filter, Pageable pageable);
 

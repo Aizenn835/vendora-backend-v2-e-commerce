@@ -1,4 +1,4 @@
-package com.codewithlei.vendora.product.dto.productData;
+package com.codewithlei.vendora.product.projection;
 
 public interface ProductStatsProjection{
     Long getTotalProducts();

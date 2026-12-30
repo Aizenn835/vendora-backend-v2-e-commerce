@@ -3,12 +3,12 @@ package com.codewithlei.vendora.product.controllers;
 import com.codewithlei.vendora.product.dto.newProduct.RequestProductUpdateDTO;
 import com.codewithlei.vendora.product.dto.newProduct.RequestUpdateStockDTO;
 import com.codewithlei.vendora.product.dto.newProduct.RequestVariantDTO;
+import com.codewithlei.vendora.product.dto.productData.MetricCardDTO;
 import com.codewithlei.vendora.product.dto.productData.ResponseProductDTO;
 import com.codewithlei.vendora.product.services.SellerProductService;
 import com.codewithlei.vendora.product.dto.newProduct.RequestNewProductDTO;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.context.annotation.Role;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -52,6 +52,12 @@ public class SellerProductController {
                                                     @PathVariable("id") Long id){
         String email = authentication.getName();
         return productService.viewSellerProductById(email , id);
+    }
+
+    @GetMapping("/metrics")
+    public MetricCardDTO viewProductMetricCard(Authentication authentication , @RequestParam int threshold){
+        String email = authentication.getName();
+        return productService.viewProductMetric(email , threshold);
     }
     @PutMapping("/{id}")
     public ResponseEntity<Map<String , String>> updateSellerProduct(Authentication authentication ,
@@ -103,6 +109,7 @@ public class SellerProductController {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(Map.of("message" , "Variant successfully added."));
     }
+
     @DeleteMapping("/{productId}/variants/{variantId}")
     public ResponseEntity<Void> deleteVariantSize(Authentication authentication , @PathVariable("productId") Long productId ,
                                                   @PathVariable("variantId") Long variantId){

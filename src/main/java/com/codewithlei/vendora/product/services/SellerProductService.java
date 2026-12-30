@@ -6,6 +6,7 @@ import com.codewithlei.vendora.common.validation.UserValidation;
 import com.codewithlei.vendora.product.dto.newProduct.RequestProductUpdateDTO;
 import com.codewithlei.vendora.product.dto.newProduct.RequestUpdateStockDTO;
 import com.codewithlei.vendora.product.dto.newProduct.RequestVariantDTO;
+import com.codewithlei.vendora.product.dto.productData.MetricCardDTO;
 import com.codewithlei.vendora.product.entity.ProductEntity;
 import com.codewithlei.vendora.product.ProductMapper;
 import com.codewithlei.vendora.product.exception.*;
@@ -13,6 +14,7 @@ import com.codewithlei.vendora.product.repository.ProductRepository;
 import com.codewithlei.vendora.product.dto.newProduct.RequestNewProductDTO;
 import com.codewithlei.vendora.product.dto.productData.ResponseProductDTO;
 import com.codewithlei.vendora.product.entity.ProductVariantEntity;
+import com.codewithlei.vendora.product.repository.ProductVariantRepository;
 import com.codewithlei.vendora.seller.SellerProfileEntity;
 import com.codewithlei.vendora.seller.SellerRepository;
 import com.codewithlei.vendora.seller.enums.SellerStatus;
@@ -23,6 +25,7 @@ import com.codewithlei.vendora.users.UserRepository;
 import com.codewithlei.vendora.users.enums.Role;
 import com.codewithlei.vendora.users.exception.UserNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.apache.catalina.User;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
@@ -44,10 +47,10 @@ public class SellerProductService {
     private final UserValidation userValidation;
     private final ProductMapper productMapper;
     private final ImageService imageService;
+    private final ProductVariantRepository productVariantRepository;
 
     private static final Logger log = LoggerFactory.getLogger(SellerProductService.class);
     private final Role sellerRole = Role.SELLER;
-    private final SellerStatus sellerStatus = SellerStatus.APPROVED;
 
     @Transactional(rollbackFor = Exception.class)
     public void addProduct(MultipartFile file, String email, RequestNewProductDTO request) throws IOException {
@@ -210,6 +213,35 @@ public class SellerProductService {
         product.reactivate();
     }
 
+    // this would be change later
+    @Transactional(readOnly = true)
+    public MetricCardDTO viewProductMetric(String email , int threshold){
+        UserEntity user = userRepository.findByEmail(email)
+                .orElseThrow(UserNotFoundException::new);
+
+        userValidation.validateRole(user , sellerRole);
+
+        SellerProfileEntity seller = sellerRepository.findByUser(user)
+                .orElseThrow(SellerProfileNotFound::new);
+
+        Long sellerTotalProducts = productVariantRepository
+                .getCurrentInventoryStocks(threshold , seller)
+                .getTotalProducts();
+
+        Long sellerActiveProducts = productVariantRepository
+                .getCurrentInventoryStocks(threshold , seller)
+                .getActiveProducts();
+
+        Long outOfStock = productVariantRepository
+                .getCurrentInventoryStocks(threshold , seller)
+                .getOutOfStock();
+
+        Long lowStock = productVariantRepository
+                .getCurrentInventoryStocks(threshold, seller)
+                .getLowStock();
+
+        return new MetricCardDTO(sellerTotalProducts , outOfStock , lowStock);
+    }
 
 
     // function helper

@@ -45,9 +45,6 @@ public class ProductEntity {
     @Column(nullable = false)
     private BigDecimal price;
 
-    @Column(name = "product_stock" , nullable = false)
-    private int productStock;
-
     @Builder.Default
     @Column(nullable = false)
     private Boolean isActive = true;
